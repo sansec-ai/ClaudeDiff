@@ -190,6 +190,8 @@ export class DiffWebviewProvider {
       await this.fileStateManager.resetToClean(filePath);
       this.closePanel();
     }
+
+    this.onRefresh?.(filePath);
   }
 
   /**

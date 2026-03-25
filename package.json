@@ -33,7 +33,7 @@
         {
           "id": "claudediff-sidebar",
           "title": "Claude Diff",
-          "icon": "res/icon.svg"
+          "icon": "res/icon.png"
         }
       ]
     },
