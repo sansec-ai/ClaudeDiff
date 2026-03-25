@@ -1,0 +1,373 @@
+/* Monaco DiffEditor Styles for VS Code Extension */
+
+/* CSS Variables for VS Code theme integration */
+:root {
+  --vscode-font-family: var(--vscode-font-family);
+  --vscode-font-size: var(--vscode-font-size);
+  --vscode-editor-background: var(--vscode-editor-background);
+  --vscode-editor-foreground: var(--vscode-editor-foreground);
+  --vscode-editorLineNumber-foreground: var(--vscode-editorLineNumber-foreground);
+  --vscode-sideBar-border: var(--vscode-sideBar-border);
+  --vscode-button-background: var(--vscode-button-background);
+  --vscode-button-foreground: var(--vscode-button-foreground);
+  --vscode-button-hoverBackground: var(--vscode-button-hoverBackground);
+  --vscode-button-secondaryBackground: var(--vscode-button-secondaryBackground);
+  --vscode-button-secondaryForeground: var(--vscode-button-secondaryForeground);
+  --vscode-diffEditor-insertedTextBackground: var(--vscode-diffEditor-insertedTextBackground);
+  --vscode-diffEditor-removedTextBackground: var(--vscode-diffEditor-removedTextBackground);
+  --vscode-errorForeground: var(--vscode-errorForeground);
+  --vscode-editorWidget-background: var(--vscode-editorWidget-background);
+  --vscode-editorWidget-border: var(--vscode-editorWidget-border);
+  --vscode-list-hoverBackground: var(--vscode-list-hoverBackground);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  color: var(--vscode-editor-foreground);
+  background-color: var(--vscode-editor-background);
+}
+
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Loading state */
+.loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--vscode-editor-background);
+  z-index: 1000;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--vscode-editorWidget-border);
+  border-top-color: var(--vscode-button-background);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  margin-top: 16px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* Editor container */
+.editor-container {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+/* Hunk action buttons widget - using ContentWidget API */
+.hunk-actions-widget {
+  position: absolute;
+  display: flex;
+  gap: 4px;
+  z-index: 100;
+  /* No background, no border - just buttons */
+  background: transparent;
+}
+
+/* Individual button styles */
+.hunk-action-btn {
+  padding: 2px 6px;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 11px;
+  font-family: var(--vscode-font-family);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.hunk-action-btn:active {
+  transform: scale(0.95);
+}
+
+.hunk-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.hunk-action-btn.accept-btn {
+  background-color: #2ea043;
+  color: #ffffff;
+}
+
+.hunk-action-btn.accept-btn:hover:not(:disabled) {
+  background-color: #3fb950;
+}
+
+.hunk-action-btn.reject-btn {
+  background-color: #da3633;
+  color: #ffffff;
+}
+
+.hunk-action-btn.reject-btn:hover:not(:disabled) {
+  background-color: #f85149;
+}
+
+/* Hunk indicator in gutter */
+.hunk-indicator {
+  width: 4px;
+  background-color: var(--vscode-button-background);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.hunk-indicator:hover {
+  background-color: var(--vscode-button-hoverBackground);
+}
+
+/* No diff message */
+.no-diff {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--vscode-editor-background);
+  z-index: 1000;
+}
+
+.no-diff-content {
+  text-align: center;
+  padding: 40px;
+}
+
+.no-diff-icon {
+  font-size: 64px;
+  color: var(--vscode-button-background);
+  margin-bottom: 16px;
+}
+
+.no-diff-text {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.no-diff-hint {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+/* Toolbar for global actions */
+.diff-toolbar {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  gap: 12px;
+  background: var(--vscode-editorWidget-background);
+  border-bottom: 1px solid var(--vscode-editorWidget-border);
+}
+
+.diff-toolbar-title {
+  font-size: 13px;
+  font-weight: 600;
+  flex: 1;
+}
+
+.diff-toolbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.toolbar-btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: var(--vscode-font-family);
+  transition: background-color 0.15s ease;
+}
+
+.toolbar-btn.primary {
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+}
+
+.toolbar-btn.primary:hover {
+  background-color: var(--vscode-button-hoverBackground);
+}
+
+.toolbar-btn.secondary {
+  background-color: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+}
+
+.toolbar-btn.secondary:hover {
+  background-color: var(--vscode-list-hoverBackground);
+}
+
+.toolbar-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Hunk summary */
+.hunk-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 4px 12px;
+  font-size: 12px;
+  background: var(--vscode-editorWidget-background);
+  border-bottom: 1px solid var(--vscode-editorWidget-border);
+}
+
+.hunk-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hunk-summary-item .added {
+  color: #4ec9b0;
+}
+
+.hunk-summary-item .removed {
+  color: var(--vscode-errorForeground);
+}
+
+/* Monaco editor overrides */
+.monaco-editor .margin {
+  background-color: var(--vscode-editor-background) !important;
+}
+
+/* Hide revert/undo arrow buttons in diff editor - comprehensive selectors */
+/* Hide all codicon arrows in diff editor margin areas */
+.monaco-diff-editor .margin .codicon-arrow-left,
+.monaco-diff-editor .margin .codicon-arrow-right,
+.monaco-diff-editor .margin-view-overlays .codicon-arrow-left,
+.monaco-diff-editor .margin-view-overlays .codicon-arrow-right,
+/* Hide glyph margin content that contains revert buttons */
+.monaco-diff-editor .glyph-margin,
+.monaco-diff-editor .gpmg,
+.monaco-diff-editor .glyph-margin-widget,
+/* Hide any element with revert-related class names */
+.monaco-diff-editor .revert-button,
+.monaco-diff-editor .diff-revert-button,
+.monaco-diff-editor .gutter-widget,
+/* Hide lightbulb / code action menu */
+.monaco-diff-editor .lightbulb-glyph,
+.monaco-diff-editor .codicon-lightbulb,
+.monaco-diff-editor .codicon-lightbulb-autofix,
+.monaco-diff-editor .codelens-decoration,
+.monaco-diff-editor .gutter-lightbulb,
+/* Hide sticky scroll area which may contain revert icons */
+.monaco-diff-editor .sticky-widget .codicon-arrow-left,
+.monaco-diff-editor .sticky-widget .codicon-arrow-right,
+/* Hide view zone arrows */
+.monaco-diff-editor .view-zones .codicon-arrow-left,
+.monaco-diff-editor .view-zones .codicon-arrow-right,
+/* Additional selectors for various Monaco versions */
+.monaco-diff-editor .cgmr,
+.monaco-diff-editor .cgmg {
+  display: none !important;
+}
+
+/* Hide the entire glyph margin column in diff editor */
+.monaco-diff-editor .margin-view-overlays .glyph-margin {
+  width: 0 !important;
+  display: none !important;
+}
+
+/* Ensure line numbers are still visible */
+.monaco-diff-editor .margin-view-overlays .line-numbers {
+  display: block !important;
+}
+
+/* Custom decorations for hunk actions */
+.hunk-line-decoration {
+  cursor: pointer;
+}
+
+.hunk-line-decoration:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Glyph margin icons for diff hunks */
+.diff-added-glyph {
+  background-color: rgba(78, 201, 176, 0.5);
+  width: 4px !important;
+  margin-left: 3px;
+  border-radius: 2px;
+}
+
+.diff-added-glyph:hover {
+  background-color: rgba(78, 201, 176, 0.8);
+}
+
+.diff-removed-glyph {
+  background-color: rgba(255, 97, 97, 0.5);
+  width: 4px !important;
+  margin-left: 3px;
+  border-radius: 2px;
+}
+
+.diff-removed-glyph:hover {
+  background-color: rgba(255, 97, 97, 0.8);
+}
+
+/* View zone for hunk actions */
+.hunk-actions-zone {
+  background: var(--vscode-editorWidget-background);
+  border-left: 3px solid var(--vscode-button-background);
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hunk-actions-zone .zone-text {
+  font-size: 12px;
+  opacity: 0.8;
+  flex: 1;
+}
